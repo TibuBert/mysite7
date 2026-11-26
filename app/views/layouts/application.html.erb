@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Web Site</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+
+    <%= link_to "Roberto Lombilla", root_path, class: "navbar-brand" %>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <ul class="navbar-nav me-auto">
+        <%= link_to "About Me", home_about_path, class: "nav-link" %>
+
+       </ul>
+
+      <!-- Search on the far right -->
+      <%= form_with url: root_path, method: :get,
+          class: "d-flex", role: "search" do |form| %>
+
+        <%= form.search_field :q,
+            class: "form-control me-2",
+            placeholder: "Search..." %>
+
+        <%= form.submit "Search",
+            class: "btn btn-outline-light" %>
+
+      <% end %>
+
+    </div>
+  </div>
+</nav>
+
+ <br/>
+    <div class="container">
+       <%= yield %>
+     </div>
+  </body>
+</html>
